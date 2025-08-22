@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+
+{% block body_block %}
+  <form action="" method="POST" enctype="multipart/form-data">
+    {% if user.userprofile.profile_pic %}
+      <img src="{{user.userprofile.profile_pic.url}}" alt="">
+    {% endif %}
+    {{form|crispy}}
+    {% csrf_token %}
+    <button class="btn btn-success btn-sm">Add</button>
+  </form>
+{% endblock body_block %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title_block %}
+{{blog.blog_title}}
+{% endblock title_block %}
+
+{% block body_block %}
+
+<div>
+    <h1>Title: {{blog.blog_title}}</h1>
+    <h6>Published On: {{blog.publish_date}}</h6>
+    <h6>Updated On: {{blog.update_date}} </h6>
+    <h6>Author: @<a href="">{{blog.author}}</a> </h6>
+    <h6> {{blog.liked_blog.count}} Likes | {{blog.blog_comment.count}} Comments</h6>
+    <div class="row">
+        <div class="col-sm-8">
+            <p> {{blog.blog_content|linebreaks}} </p>
+        </div>
+
+        <div class="col-sm-4">
+            <img src="/media/{{blog.blog_image}}" alt="{{blog.blog_image}}" width="100%">
+        </div>
+    </div>
+    {% if not liked %}
+    <a href="{% url 'blog_app:liked_post' pk=blog.pk %}"><i class="material-icons">favorite_border</i> Unlike ({{ blog.liked_blog.count }})</a>
+    
+    {% else %}
+    <a href="{% url 'blog_app:unliked_post' pk=blog.pk %}">        <i class="material-icons">favorite</i> Unlike ({{ blog.liked_blog.count }})
+    </a>
+
+    {% endif %}
+</div>
+
+<div class="row">
+    <div class="col-sm-8">
+        <h4>Comments:</h4>
+        <h6> {{blog.blog_comment.count}} Comments</h6>
+        {% for comment in blog.blog_comment.all %}
+        <div class="media mb-3">
+            <img src="{% if comment.user.user_profile.profile_pic %}{{ comment.user.user_profile.profile_pic.url }}{% else %}/media/default.png{% endif %}"
+                alt="{{ comment.user.username }}" class="mr-3 rounded-circle" width="50" height="50">
+            <div class="media-body">
+                <h6 class="mt-0">{{ comment.user.username }} <small>({{ comment.comment_date }})</small></h6>
+                {{ comment.comment }}
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+    <div class="col-sm-4">
+        <form method="post">
+            {% csrf_token %}
+            {{ comment_form|crispy }}
+            <button type="submit">Submit</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock body_block %}

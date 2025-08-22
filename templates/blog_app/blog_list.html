@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load custom_filters %}
+{% block title_block %}
+  Home
+{% endblock title_block %}
+
+{% block body_block %}
+  {% for blog in blogs %}
+    <h1>{{blog.blog_title}}</h1>
+    <h5>{{blog.publish_date}}</h5>
+
+    <div class="row">
+      <div class="col-sm-5">
+        <!-- image -->
+        {% if blog.blog_image %}
+        <img src="/media/{{blog.blog_image}}" alt="{{blog.blog_title}}" width="100%" title="blog.blog_title">
+        
+        {% else %}
+        <p><em>No Image available</em></p>
+        {% endif %}
+
+      </div>
+      <div class="col-sm-7">
+        <p>{{blog.blog_content|range_filter|linebreaks}}<a href="{% url 'blog_app:blog_details' slug=blog.slug %}">Read more</a></p> 
+        <h6> {{blog.liked_blog.count}} Likes | {{blog.blog_comment.count}} Comments</h6>
+        <h6>Posted By: <a href="">{{blog.author}} </a></h6>
+      </div>
+    </div>
+    <hr>
+  {% endfor %}
+{% endblock body_block %}

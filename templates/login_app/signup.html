@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title_block %}
+Create an Account
+{% endblock title_block %}
+
+{% block body_block %}
+
+{% if registered %}
+<div class="alert alert-success">Your Account has Registered successfully! <a href="{% url 'login_app:login' %}">Login Here</a></div>
+
+{%else%}
+<h2>Create New Account:</h2>
+<form action="" method="POST">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button type="submit" class="btn btn-primary">Create Account</button>
+</form>
+<br>
+<p>You Have an Account? <a href="{% url 'login_app:login' %}">Login Here</a></p>
+{% endif %}
+
+{% endblock body_block %}

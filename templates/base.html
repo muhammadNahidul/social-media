@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+        crossorigin="anonymous"></script>
+<!-- Material Icons (Outlined, Rounded, Sharp available too) -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <title>{% block title_block %}
+        Blogs
+        {% endblock title_block %}</title>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-secondary">
+        <div class="container-fluid">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 text-light">
+
+                <li class="nav-item" >
+                    <a class="nav-link active" aria-current="page" href="{% url 'blog_app:blog_list' %}"><img style="width: 50px;" src="/media/a.png" alt=""></a>
+                </li>
+
+                {% if not user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{% url 'login_app:sign_up' %}">Sign Up</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{% url 'login_app:login' %}">Login</a>
+                </li>
+
+                {% else %}
+                <div class="collapse navbar-collapse" id="navbarNavDarkDropdown">
+                    <ul class="navbar-nav">
+                      <li class="nav-item dropdown">
+                        <a class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" href="">@{{user.username}}</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                          <li><a class="dropdown-item" href="{% url 'blog_app:create_blog' %}">Write a Blog</a></li>
+                          <li><a class="dropdown-item" href="{% url 'login_app:profile' %}">Profile</a></li>
+                          <li><a class="dropdown-item" href="{% url 'blog_app:my_blogs' %}">MyBlog</a></li>
+                          <li><a class="dropdown-item" href="{% url 'login_app:logout' %}">Logout</a></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top:20px">
+
+        {% block body_block %}
+
+        {% endblock body_block %}
+    </div>
+</body>
+
+</html>

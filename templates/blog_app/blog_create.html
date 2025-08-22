@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title_block %}
+  Write a Blog
+{% endblock title_block %}
+
+
+{% block body_block %}
+  <form action="" method="POST" enctype="multipart/form-data">
+  {{form|crispy}}
+  {% csrf_token %}
+  <button type="submit" class="btn btn-primary btn-sm">Publish</button>
+  </form>
+{% endblock body_block %}

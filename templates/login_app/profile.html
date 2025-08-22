@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title_block %}
+  Profile
+{% endblock title_block %}
+
+{% block body_block %}
+
+{% if user.user_profile %}
+  <img src="/media/{{user.user_profile.profile_pic}}" style="width: 100px; height: 100px;" class="rounded-circle" alt="">
+  <br>
+  <br>
+  <a class="btn btn-info btn-sm" href="{% url 'login_app:new_profile_pic' %}">Change profile Pic</a>
+
+{% else %}
+  <img src="/media/profile_pics/364a05f83df9a2ea9a5fd144390cc7cc.jpg" style="width: 100px; height: 100px;" class="rounded-circle" alt="">
+  <br>
+  <br> 
+  <a class="btn btn-info btn-sm" href="{% url 'login_app:user_profile_pic' %}">Change Profile Pic</a>
+
+{% endif %}
+
+<br>
+<br>
+{% if password_changed %}
+  <div class="alert alert-success">
+    Password Changed successfully!
+  </div>
+{% endif %}
+  <p>User Name: {{user.username}}</p>
+  <p>Email: {{user.email}}</p>
+  <p>Name: {{user.first_name}} {{user.last_name}}</p>
+  <a href="{% url 'login_app:profile_change' %}" class="btn btn-warning">User info change</a>
+{% endblock body_block %}

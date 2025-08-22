@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title_block %}
+profile change
+{% endblock title_block %}
+
+{% block body_block %}
+<form action="" method="POST">
+    {{form|crispy}}
+    {% csrf_token %}
+    <input type="submit" value="Profile Change" name="submit" class="btn btn-warning" id="">
+    <a href="{% url 'login_app:password_change' %}" class="btn btn-primary">Change Password</a>
+</form>
+{% endblock body_block %}
